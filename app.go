@@ -287,10 +287,10 @@ func (a *App) GetStats(projectID int64) (map[string]interface{}, error) {
 }
 
 type Hotspot struct {
-	Path      string `json:"path"`
-	Additions int    `json:"additions"`
-	Deletions int    `json:"deletions"`
-	Commits   int    `json:"commits"`
+	Path      string `db:"path" json:"path"`
+	Additions int    `db:"additions" json:"additions"`
+	Deletions int    `db:"deletions" json:"deletions"`
+	Commits   int    `db:"commits" json:"commits"`
 }
 
 func (a *App) GetHotspots(projectID int64) ([]Hotspot, error) {
@@ -313,10 +313,10 @@ func (a *App) GetHotspots(projectID int64) ([]Hotspot, error) {
 }
 
 type HealthNode struct {
-	Path       string `json:"path"`
-	LineCount  int    `json:"line_count"`
-	Complexity int    `json:"complexity"`
-	Commits    int    `json:"commits"`
+	Path       string `db:"path" json:"path"`
+	LineCount  int    `db:"line_count" json:"line_count"`
+	Complexity int    `db:"complexity" json:"complexity"`
+	Commits    int    `db:"commits" json:"commits"`
 }
 
 func (a *App) GetHealth(projectID int64) ([]HealthNode, error) {
@@ -328,10 +328,10 @@ func (a *App) GetHealth(projectID int64) ([]HealthNode, error) {
 }
 
 type Activity struct {
-	Date      string `json:"date"`
-	Commits   int    `json:"commits"`
-	Additions int    `json:"additions"`
-	Deletions int    `json:"deletions"`
+	Date      string `db:"date" json:"date"`
+	Commits   int    `db:"commits" json:"commits"`
+	Additions int    `db:"additions" json:"additions"`
+	Deletions int    `db:"deletions" json:"deletions"`
 }
 
 func (a *App) GetActivity(projectID int64) ([]Activity, error) {

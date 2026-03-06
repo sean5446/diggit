@@ -13,7 +13,6 @@
         <div class="nav-left">
             <img src="/diggit_logo.png" alt="diggit" height="30" style="margin-right: 10px;">
             <span style="color: white; font-weight: bold; margin-right: 20px; font-size: 1.2rem;">diggit</span>
-            <select id="project-selector" onchange="onProjectChange()"></select>
         </div>
         <div class="nav-links">
             <a href="#" onclick="showPage('heatmap')">Heatmap</a>
@@ -22,7 +21,8 @@
             <a href="#" onclick="showPage('health')">Health</a>
             <a href="#" onclick="showPage('query')">SQL</a>
         </div>
-        <div class="nav-right" style="margin-left: auto;">
+        <div class="nav-right" style="margin-left: auto; display: flex; align-items: center; gap: 10px;">
+            <select id="project-selector" onchange="onProjectChange()"></select>
             <button onclick="showProjectModal()" style="background:none; border:1px solid rgba(255,255,255,0.3); padding: 5px 10px; border-radius: 4px; color:white; cursor:pointer;">Manage Projects</button>
         </div>
     </nav>

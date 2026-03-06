@@ -83,10 +83,17 @@ async function loadProjects() {
     try {
         projects = await window.go.main.App.GetProjects();
         renderProjectList();
+        renderProjectSelector();
         
-        if (projects.length > 0) {
-            currentProject = projects[0].id;
+        if (projects.length > 0 && !currentProject) {
+            currentProject = +projects[0].id;
+            const selector = document.getElementById('project-selector');
+            if (selector) selector.value = currentProject;
             showPage('heatmap');
+        } else if (currentProject) {
+             currentProject = +currentProject;
+             const selector = document.getElementById('project-selector');
+             if (selector) selector.value = currentProject;
         }
     } catch (e) {
         console.error("Failed to load projects", e);
@@ -114,6 +121,19 @@ function renderProjectList() {
             <button class="delete-btn" onclick="event.stopPropagation(); deleteProject(${p.id})">Delete</button>
         `;
         container.appendChild(item);
+    });
+}
+
+function renderProjectSelector() {
+    const selector = document.getElementById('project-selector');
+    if (!selector) return;
+    selector.innerHTML = '';
+    projects.forEach(p => {
+        const option = document.createElement('option');
+        option.value = p.id;
+        option.textContent = p.name;
+        if (p.id == currentProject) option.selected = true;
+        selector.appendChild(option);
     });
 }
 
@@ -191,8 +211,10 @@ async function analyzeProject() {
 }
 
 function selectProject(projectId) {
-    currentProject = projectId;
+    currentProject = parseInt(projectId, 10);
     closeProjectModal();
+    const selector = document.getElementById('project-selector');
+    if (selector) selector.value = currentProject;
     const activePage = document.querySelector('div:not(.hidden)[id$="-page"]');
     if (activePage) {
         const page = activePage.id.split('-')[0];
@@ -228,7 +250,8 @@ async function deleteProject(projectId) {
 }
 
 function onProjectChange() {
-    currentProject = document.getElementById('project-selector').value;
+    const selector = document.getElementById('project-selector');
+    currentProject = parseInt(selector.value, 10);
     const activePage = document.querySelector('div:not(.hidden)[id$="-page"]').id.split('-')[0];
     showPage(activePage);
 }
