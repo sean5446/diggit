@@ -16,20 +16,6 @@ diggit is a desktop application that extracts a repository's commit history into
 
 ## Installation
 
-### Build from source
-
-```bash
-# Clone the repository
-git clone https://github.com/sean5446/diggit.git
-cd diggit
-
-# Build the application
-go build -o diggit .
-
-# Run the application
-./diggit
-```
-
 ## Usage
 
 1. Launch the diggit application
