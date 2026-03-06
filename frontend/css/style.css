@@ -1,0 +1,414 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    background: #f4f4f9;
+}
+
+nav {
+    background: #333;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+}
+
+#project-selector {
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: none;
+    background: #444;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#treemap-container {
+    margin: 0 2rem 2rem;
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#treemap-chart {
+    width: 100%;
+    height: 600px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 1.5rem;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+h1 {
+    color: #333;
+    margin: 1rem 1rem 0.5rem;
+}
+
+h2 {
+    color: #333;
+    margin: 1rem 1rem 0.5rem;
+}
+
+.stats {
+    display: flex;
+    gap: 1rem;
+    margin: 0 1rem 1rem;
+}
+
+.stat-card {
+    background: white;
+    padding: 0.75rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    flex: 1;
+}
+
+.stat-card h3 {
+    margin: 0 0 0.25rem 0;
+    font-size: 0.9rem;
+}
+
+.stat-card p {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+table {
+    width: calc(100% - 2rem);
+    margin: 0 1rem 1rem;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#heatmap-container {
+    margin: 0 1rem 1rem;
+    background: white;
+    padding: 0.75rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#heatmap-container h3 {
+    margin: 0 0 0.5rem 0;
+}
+
+#chart-container {
+    margin: 0 1rem 1rem;
+    background: white;
+    padding: 0.75rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#chart-container h3 {
+    margin: 0 0 0.5rem 0;
+}
+
+#treemap-container {
+    margin: 0 1rem 1rem;
+    background: white;
+    padding: 0.75rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#treemap-chart {
+    width: 100%;
+    height: 85vh; /* Much taller for exploration */
+    min-height: 800px;
+}
+
+#activity-chart {
+    width: 100%;
+    height: 300px;
+}
+
+#heatmap-chart {
+    width: 100%;
+    min-height: 180px;
+}
+
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s, visibility 0.2s;
+}
+
+#loader.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #6200ee;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+h2 {
+    color: #333;
+    margin: 1.5rem 2rem 1rem;
+}
+
+.stats {
+    display: flex;
+    gap: 2rem;
+    margin: 0 2rem 2rem;
+}
+
+.stat-card {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    flex: 1;
+}
+
+table {
+    width: calc(100% - 4rem);
+    margin: 0 2rem 2rem;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #6200ee;
+    color: white;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+}
+
+th:hover {
+    background: #7722ff;
+}
+
+th.sort-asc::after {
+    content: " ↑";
+}
+
+th.sort-desc::after {
+    content: " ↓";
+}
+
+tr:hover {
+    background: #f8f8f8;
+}
+
+.hidden {
+    display: none;
+}
+
+.toggle-group {
+    margin: 1rem 2rem;
+}
+
+.toggle-group button {
+    padding: 8px 16px;
+    margin-right: 8px;
+    border: 1px solid #ccc;
+    background: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.toggle-group button.active {
+    background: #6200ee;
+    color: white;
+    border-color: #6200ee;
+}
+
+#chart-container {
+    margin: 0 2rem 2rem;
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#activity-chart {
+    width: 100%;
+    height: 400px;
+}
+
+#heatmap-container {
+    margin: 0 2rem 2rem;
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#heatmap-chart {
+    width: 100%;
+    min-height: 250px;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 8px;
+    padding: 0;
+    width: 500px;
+    max-width: 90%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: #333;
+    font-size: 1.25rem;
+}
+
+.close {
+    font-size: 24px;
+    font-weight: bold;
+    color: #999;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #333;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-body h3 {
+    margin: 0 0 12px 0;
+    font-size: 1rem;
+    color: #333;
+}
+
+.modal-body label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.modal-body input[type="text"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.project-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: #f8f8f8;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.project-item:hover {
+    background: #eee;
+}
+
+.project-item .project-info {
+    flex: 1;
+}
+
+.project-item .project-name {
+    font-weight: bold;
+    color: #333;
+}
+
+.project-item .project-path {
+    font-size: 12px;
+    color: #666;
+}
+
+.project-item .delete-btn {
+    padding: 4px 8px;
+    background: #d32f2f;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+#add-project-btn {
+    background: #6200ee;
+}

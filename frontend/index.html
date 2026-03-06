@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>diggit</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/vendor/echarts.min.js"></script>
+    <script src="/js/app.js"></script>
+</head>
+<body>
+    <div id="loader" class="hidden"><div class="spinner"></div></div>
+
+    <nav>
+        <div class="nav-left">
+            <img src="/diggit_logo.png" alt="diggit" height="30" style="margin-right: 10px;">
+            <span style="color: white; font-weight: bold; margin-right: 20px; font-size: 1.2rem;">diggit</span>
+            <select id="project-selector" onchange="onProjectChange()"></select>
+        </div>
+        <div class="nav-links">
+            <a href="#" onclick="showPage('heatmap')">Heatmap</a>
+            <a href="#" onclick="showPage('timeline')">Timeline</a>
+            <a href="#" onclick="showPage('treemap')">Treemap</a>
+            <a href="#" onclick="showPage('health')">Health</a>
+            <a href="#" onclick="showPage('query')">SQL</a>
+        </div>
+        <div class="nav-right" style="margin-left: auto;">
+            <button onclick="showProjectModal()" style="background:none; border:1px solid rgba(255,255,255,0.3); padding: 5px 10px; border-radius: 4px; color:white; cursor:pointer;">Manage Projects</button>
+        </div>
+    </nav>
+
+    <div id="heatmap-page" class="hidden">
+        <div id="heatmap-container">
+            <h3>Commit Activity Heatmap</h3>
+            <div id="heatmap-chart"></div>
+        </div>
+    </div>
+
+    <div id="timeline-page" class="hidden">
+        <div id="chart-container">
+            <h3>Project Timeline</h3>
+            <div id="activity-chart"></div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Commits</h3>
+                <p id="commit-count">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>Contributors</h3>
+                <p id="contributor-count">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>Active Days</h3>
+                <p id="active-days-count">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>Files Touched</h3>
+                <p id="files-touched-count">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>Lines Changed</h3>
+                <p id="lines-changed-count">-</p>
+            </div>
+        </div>
+
+        <div style="margin: 0 2rem 1rem;">
+            <input type="text" id="hotspots-filter" placeholder="Filter files (e.g. src/ or !test)" onkeyup="renderHotspots()" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+
+        <table id="hotspots-table">
+            <thead>
+                <tr>
+                    <th onclick="sortHotspots('path')">File Path</th>
+                    <th onclick="sortHotspots('additions')">Additions</th>
+                    <th onclick="sortHotspots('deletions')">Deletions</th>
+                    <th onclick="sortHotspots('commits')">Commits</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div id="treemap-page" class="hidden">
+        <div id="treemap-container">
+            <div id="treemap-chart"></div>
+        </div>
+    </div>
+
+    <div id="health-page" class="hidden">
+        <div id="health-container" style="background: white; margin: 2rem; padding: 1rem; border-radius: 8px; height: calc(100vh - 150px);">
+            <div id="health-chart" style="width: 100%; height: 100%;"></div>
+        </div>
+    </div>
+
+    <div id="query-page" class="hidden">
+        <div style="margin: 2rem;">
+            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                <textarea id="query-input" placeholder="SELECT * FROM commits LIMIT 10" style="flex: 1; height: 100px; padding: 10px; border-radius: 4px; border: 1px solid #ddd; font-family: monospace;"></textarea>
+                <button onclick="runQuery()" style="height: 100px; padding: 0 20px; background: #6200ee; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Run (Ctrl+Enter)</button>
+            </div>
+            <div id="query-error" style="color: red; margin-bottom: 10px; font-family: monospace;"></div>
+            <div style="overflow-x: auto;">
+                <table id="query-table" style="width: 100%; margin: 0;">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="project-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Projects</h2>
+                <span class="close" onclick="closeProjectModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="project-list-section">
+                    <div id="existing-projects"></div>
+                    <button id="add-project-btn" onclick="showNewProjectForm()" style="width: 100%; padding: 10px; background: #6200ee; color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 10px;">Add New Project</button>
+                </div>
+                
+                <div id="new-project-section" class="hidden">
+                    <div style="margin-bottom: 15px;">
+                        <label>Project Name</label>
+                        <input type="text" id="project-name" placeholder="My Project">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label>Repository Path</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="repo-path" placeholder="/path/to/repo">
+                            <button onclick="selectFolder()" style="padding: 0 15px; border: 1px solid #ccc; background: #eee; border-radius: 4px; cursor: pointer;">Browse</button>
+                        </div>
+                    </div>
+                    
+                    <div id="analyze-progress" class="hidden" style="margin-top: 20px; margin-bottom: 20px;">
+                        <div style="background: #eee; height: 6px; border-radius: 3px; overflow: hidden; margin-bottom: 5px;">
+                            <div id="progress-bar" style="width: 0%; height: 100%; background: #6200ee; transition: width 0.3s;"></div>
+                        </div>
+                        <div id="progress-message" style="font-size: 12px; color: #666; text-align: center;">Starting...</div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <button onclick="showProjectList()" style="background: none; border: none; color: #666; cursor: pointer; padding: 0;">&larr; Back</button>
+                        <button id="analyze-btn" onclick="analyzeProject()" style="padding: 8px 20px; background: #6200ee; color: white; border: none; border-radius: 4px; cursor: pointer;">Analyze</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

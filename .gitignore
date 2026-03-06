@@ -1,0 +1,5 @@
+diggit
+diggit.db
+*.log
+build/
+
